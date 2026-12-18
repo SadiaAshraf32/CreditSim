@@ -1,0 +1,11 @@
+{
+  "name": "creditsim",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node start.js",
+    "build": "npm install --prefix client && npm run build --prefix client && npm install --prefix server",
+    "serve": "node server/src/server.js"
+  }
+}
