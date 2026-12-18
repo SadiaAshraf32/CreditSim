@@ -1,4 +1,0 @@
-◇ injected env (0) from .env
-(node:705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-CreditSim API running on http://localhost:4000
