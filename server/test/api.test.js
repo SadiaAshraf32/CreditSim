@@ -201,3 +201,11 @@ test("planner: bad input is rejected", async () => {
   assert.strictEqual(await bad({ loanType: "car", price: 1000000, productId: "hbl-personal-loan" }), 400);
   assert.strictEqual(await bad({ loanType: "personal", price: 100000, productId: "alfalah-personal-loan", aprOverride: 900 }), 400);
 });
+
+test("security headers are set and the framework is not advertised", async () => {
+  const res = await fetch(base + "/api/loan/products");
+  assert.strictEqual(res.headers.get("x-content-type-options"), "nosniff");
+  assert.strictEqual(res.headers.get("x-frame-options"), "DENY");
+  assert.strictEqual(res.headers.get("referrer-policy"), "no-referrer");
+  assert.strictEqual(res.headers.get("x-powered-by"), null);
+});

@@ -15,6 +15,14 @@ const LOAN_TYPES = ["car", "home", "personal"];
 
 function createApp(db, opts = {}) {
   const app = express();
+  app.disable("x-powered-by"); // do not advertise the framework
+  app.set("trust proxy", 1); // behind the host's HTTPS proxy: rate limit per real visitor
+  app.use((req, res, next) => { // basic security headers (OWASP A05: security misconfiguration)
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    next();
+  });
   app.use(express.json({ limit: "50kb" }));
   app.use(cors({ origin: process.env.FRONTEND_ORIGIN || "http://localhost:5173" }));
 
@@ -23,6 +31,11 @@ function createApp(db, opts = {}) {
   const toDebt = (r) => ({ id: r.id, name: r.name, type: r.type, balance: r.balance, apr: r.apr, minPayment: r.min_payment, source: r.source });
   const getDebts = (uid) => db.prepare("SELECT * FROM debts WHERE user_id = ? ORDER BY id").all(uid).map(toDebt);
   const getProfile = (uid) => db.prepare("SELECT * FROM profiles WHERE user_id = ?").get(uid);
+
+  app.get("/api/health", (req, res) => {
+    try { db.prepare("SELECT 1").get(); res.json({ status: "ok" }); }
+    catch { res.status(503).json({ status: "error" }); }
+  });
 
   // ---------- auth ----------
   app.post("/api/auth/register", authLimiter, (req, res) => {

@@ -28,13 +28,14 @@ export default function App() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <span className="brand"><LogoIcon size={34} /><LogoWord dark /><span className="partner-logos"><img src="/ptut-logo.png" alt="PTUT - Punjab Tianjin University of Technology" /><img src="/team-logo.png" alt="Team logo" /></span></span>
+          <span className="brand"><LogoIcon size={34} /><LogoWord dark /><span className="partner-logos"><img src="/ptut-logo.png" alt="PTUT - Punjab Tianjin University of Technology" /></span></span>
           <nav className="tabs">
             <button className={"tab" + (tab === "planner" ? " active" : "")} onClick={() => setTab("planner")}>Loan Planner</button>
             <button className={"tab" + (tab === "debts" ? " active" : "")} onClick={() => setTab("debts")}>My Debts</button>
           </nav>
           <span className="who">{user.name}</span>
           <button className="link-btn" onClick={logout}>Log out</button>
+          <img className="corner-logo" src="/team-logo.png" alt="Team logo" />
         </div>
       </header>
       <main className="page">

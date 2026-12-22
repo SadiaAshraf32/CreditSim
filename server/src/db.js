@@ -1,9 +1,10 @@
-// SQLite database (built into Node 22 as node:sqlite). All queries are parameterized.
-const { DatabaseSync } = require("node:sqlite");
+// SQLite via libsql: a local file in development, a Turso cloud database in production. All queries are parameterized.
+const Database = require("libsql");
 const path = require("path");
 
 function openDb(file) {
-  const db = new DatabaseSync(file || process.env.DB_PATH || path.join(__dirname, "..", "creditsim.db"));
+  const target = file || process.env.TURSO_DATABASE_URL || process.env.DB_PATH || path.join(__dirname, "..", "creditsim.db");
+  const db = new Database(target, { authToken: process.env.TURSO_AUTH_TOKEN });
   db.exec("PRAGMA foreign_keys = ON");
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
